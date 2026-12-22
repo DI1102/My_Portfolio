@@ -17,7 +17,7 @@
 const I = n => `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${n}/${n}-original.svg`;
 const groups = {
   "Languages": [["Python","python"],["Java","java"],["C","c"],["JavaScript","javascript"]],
-  "Web": [["HTML","html5"],["CSS","css3"],["React","react"],["Node.js","nodejs"],["Express","express"],["Tailwind CSS","tailwindcss"]],
+  "Web": [["HTML","html5"],["CSS","css3"],["React","react"],["Node.js","nodejs"]],
   "Databases": [["MongoDB","mongodb"],["SQL","mysql"]],
   "Tools, cloud and design": [["Git","git"],["GitHub","github"],["Azure","azure"],["Figma","figma"]]
 };
@@ -25,7 +25,16 @@ document.getElementById("skillgrid").innerHTML = Object.entries(groups).map(([g,
   `<div class="card"><h3>${g}</h3><ul class="skills">${items.map(([n, i]) =>
   `<li><img src="${I(i)}" alt="">${n}</li>`).join("")}</ul></div>`).join("");
 </script>
-<p>Also: AI agents, MCP and prompt engineering. Microsoft Certified: Azure AI Fundamentals.</p>
+<p>Also: AI agents, MCP and prompt engineering.</p>
+
+<h2>Certifications</h2>
+<div class="cert">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg" alt="">
+  <div>
+    <h3>Microsoft Certified: Azure AI Fundamentals</h3>
+    <p>Microsoft</p>
+  </div>
+</div>
 
 </main>
 <script src="main.js"></script>
