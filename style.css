@@ -38,3 +38,6 @@ div.hero{grid-template-columns:1fr 2fr;align-items:start}@media(max-width:760px)
 .skills{list-style:none;margin:14px 0 0;padding:0}
 .skills li{display:flex;align-items:center;gap:12px;padding:6px 0}
 .skills img{width:28px;height:28px;object-fit:contain}
+.cert{display:flex;align-items:center;gap:20px;padding:24px;background:var(--card);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--acid)}
+.cert img{width:56px;height:56px}
+.cert p{margin:4px 0 0}
