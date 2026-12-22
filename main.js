@@ -1,6 +1,6 @@
 
 // PASTE YOUR LINKS HERE. Empty ones stay hidden.
-const links={GitHub:"https://github.com/DI1102",LinkedIn:"https://in.linkedin.com/in/disha-radhwani",Email:"disha.radhwani11@gmail.com",Resume:""};
+const links={GitHub:"https://github.com/DI1102",LinkedIn:"https://in.linkedin.com/in/disha-radhwani",Email:"disha.radhwani11@gmail.com",Resume:"Disha_Radhwani_Resume.pdf"};
 // ADD OR EDIT PROJECTS HERE
 const projects=[
 ["📊","Business Analytics Dashboard","Turns Google Maps business data into interactive visualisations and exportable insights.",["React","Recharts","Leaflet","Tailwind"],"","https://github.com/DI1102/Buisness_db"],
