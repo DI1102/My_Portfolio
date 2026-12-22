@@ -16,10 +16,10 @@
 <script>
 const I = n => `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${n}/${n}-original.svg`;
 const groups = {
-  "Data": [["Python","python"],["Pandas","pandas"],["NumPy","numpy"],["scikit-learn","scikitlearn"],["Jupyter","jupyter"]],
-  "Web": [["JavaScript","javascript"],["React","react"],["Node.js","nodejs"],["Express","express"],["MongoDB","mongodb"],["Tailwind CSS","tailwindcss"]],
-  "Core": [["C","c"],["Java","java"],["Git","git"],["GitHub","github"]],
-  "Cloud and design": [["Azure","azure"],["Figma","figma"]]
+  "Languages": [["Python","python"],["Java","java"],["C","c"],["JavaScript","javascript"]],
+  "Web": [["HTML","html5"],["CSS","css3"],["React","react"],["Node.js","nodejs"],["Express","express"],["Tailwind CSS","tailwindcss"]],
+  "Databases": [["MongoDB","mongodb"],["SQL","mysql"]],
+  "Tools, cloud and design": [["Git","git"],["GitHub","github"],["Azure","azure"],["Figma","figma"]]
 };
 document.getElementById("skillgrid").innerHTML = Object.entries(groups).map(([g, items]) =>
   `<div class="card"><h3>${g}</h3><ul class="skills">${items.map(([n, i]) =>
