@@ -11,14 +11,21 @@
 <body>
 <nav><b>Disha Radhwani</b><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="skills.html" aria-current=page>Skills</a><a href="contact.html">Contact</a><div class="me"><img src="photo.jpg" alt="Disha"></div></nav>
 <main class="wrap">
-<h2 id="stack">Stack</h2>
-<div class="grid">
-<div class="card"><h3>Data</h3><p>Python, Pandas, NumPy, scikit-learn, Jupyter</p></div>
-<div class="card"><h3>Web</h3><p>JavaScript, React, Node.js, Express, MongoDB, Tailwind CSS</p></div>
-<div class="card"><h3>Core</h3><p>C, Java, Git, GitHub</p></div>
-<div class="card"><h3>Cloud, AI, design</h3><p>Azure, AI agents, MCP, Figma. Microsoft Certified: Azure AI Fundamentals.</p></div>
-</div>
-
+<h2>Stack</h2>
+<div class="grid" id="skillgrid"></div>
+<script>
+const I = n => `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${n}/${n}-original.svg`;
+const groups = {
+  "Data": [["Python","python"],["Pandas","pandas"],["NumPy","numpy"],["scikit-learn","scikitlearn"],["Jupyter","jupyter"]],
+  "Web": [["JavaScript","javascript"],["React","react"],["Node.js","nodejs"],["Express","express"],["MongoDB","mongodb"],["Tailwind CSS","tailwindcss"]],
+  "Core": [["C","c"],["Java","java"],["Git","git"],["GitHub","github"]],
+  "Cloud and design": [["Azure","azure"],["Figma","figma"]]
+};
+document.getElementById("skillgrid").innerHTML = Object.entries(groups).map(([g, items]) =>
+  `<div class="card"><h3>${g}</h3><ul class="skills">${items.map(([n, i]) =>
+  `<li><img src="${I(i)}" alt="">${n}</li>`).join("")}</ul></div>`).join("");
+</script>
+<p>Also: AI agents, MCP and prompt engineering. Microsoft Certified: Azure AI Fundamentals.</p>
 
 </main>
 <script src="main.js"></script>
