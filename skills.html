@@ -1,22 +1,28 @@
-<h2>Stack</h2>
-<div class="grid" id="skillgrid"></div>
-<script>
-const I = n => `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${n}/${n}-original.svg`;
-const groups = {
-  "Languages": [["Python","python"],["Java","java"],["C","c"],["JavaScript","javascript"]],
-  "Web": [["HTML","html5"],["CSS","css3"],["React","react"],["Node.js","nodejs"]],
-  "Databases": [["MongoDB","mongodb"],["SQL","mysql"]],
-  "Tools, cloud and design": [["Git","git"],["GitHub","github"],["Azure","azure"],["Figma","figma"]]
-};
-document.getElementById("skillgrid").innerHTML = Object.entries(groups).map(([g, items]) =>
-  `<div class="card"><h3>${g}</h3><ul class="skills">${items.map(([n, i]) =>
-  `<li><img src="${I(i)}" alt="" width="28" height="28" style="width:28px;height:28px;flex:none">${n}</li>`).join("")}</ul></div>`).join("");
-</script>
-<p>Also: AI agents, MCP and prompt engineering.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills | Disha Radhwani</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c9f24b'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle'%3EDR%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><b>Disha Radhwani</b><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="skills.html" aria-current=page>Skills</a><a href="contact.html">Contact</a><div class="me"><img src="photo.jpg" alt="Disha"></div></nav>
+<main class="wrap">
+
+<h2 id="stack">Stack</h2>
+<div class="grid">
+<div class="card"><h3>Data</h3><p>Python, Pandas, NumPy, scikit-learn, Jupyter</p></div>
+<div class="card"><h3>Web</h3><p>JavaScript, React, Node.js, Express, MongoDB, Tailwind CSS</p></div>
+<div class="card"><h3>Core</h3><p>C, Java, Git, GitHub</p></div>
+<div class="card"><h3>Cloud, AI, design</h3><p>Azure, AI agents, MCP, Figma</p></div>
+</div>
 
 <h2>Certifications</h2>
 <div class="cert">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg" alt="" width="56" height="56" style="width:56px;height:56px;flex:none">
+  <span class="ico">🏅</span>
   <div>
     <h3>Microsoft Certified: Azure AI Fundamentals</h3>
     <p>Microsoft · Issued September 2026</p>
@@ -32,6 +38,7 @@ document.getElementById("skillgrid").innerHTML = Object.entries(groups).map(([g,
 <h3 class="bsub">Microsoft Learn badges</h3>
 <div class="bgrid" id="learn"></div>
 
+</main>
 <script>
 // CREDLY: [name, issuer, date, style, your badge link]
 const credly = [
@@ -65,3 +72,6 @@ document.getElementById("learn").innerHTML = learn.map(l =>
    <div class="bar"><i style="width:${l.n / max * 100}%"></i></div>
    <div>${l.tags.map(t => `<em class="chip">${t}</em>`).join("")}</div></div>`).join("");
 </script>
+<script src="main.js"></script>
+</body>
+</html>
