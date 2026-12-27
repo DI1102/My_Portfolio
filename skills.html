@@ -1,16 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skills | Disha Radhwani</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c9f24b'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle'%3EDR%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<nav><b>Disha Radhwani</b><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="skills.html" aria-current=page>Skills</a><a href="contact.html">Contact</a><div class="me"><img src="photo.jpg" alt="Disha"></div></nav>
-<main class="wrap">
 <h2>Stack</h2>
 <div class="grid" id="skillgrid"></div>
 <script>
@@ -23,7 +10,7 @@ const groups = {
 };
 document.getElementById("skillgrid").innerHTML = Object.entries(groups).map(([g, items]) =>
   `<div class="card"><h3>${g}</h3><ul class="skills">${items.map(([n, i]) =>
-  `<li><img src="${I(i)}" alt="">${n}</li>`).join("")}</ul></div>`).join("");
+  `<li><img src="${I(i)}" alt="" width="28" height="28" style="width:28px;height:28px;flex:none">${n}</li>`).join("")}</ul></div>`).join("");
 </script>
 <p>Also: AI agents, MCP and prompt engineering.</p>
 
@@ -31,29 +18,50 @@ document.getElementById("skillgrid").innerHTML = Object.entries(groups).map(([g,
 <div class="cert">
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg" alt="" width="56" height="56" style="width:56px;height:56px;flex:none">
   <div>
-  <h3>Microsoft Certified: Azure AI Fundamentals</h3>
-  <p>Microsoft · Issued September 2026</p>
+    <h3>Microsoft Certified: Azure AI Fundamentals</h3>
+    <p>Microsoft · Issued September 2026</p>
+  </div>
 </div>
-</div>
-<h2>Badges</h2>
-<p><strong id="badgecount" style="font-size:2.2rem;color:var(--ink)">0</strong> badges earned</p>
-<div class="badges" id="badgelist"></div>
-<script>
-// ADD YOUR BADGES HERE: ["Badge name", "Issuer", "credly or verify link", true]
-// Use true for the ones you want highlighted as top badges, otherwise false.
-const badges = [
-  ["Microsoft Certified: Azure AI Fundamentals", "Microsoft", "YOUR-CREDLY-LINK", true],
-  // ["Badge name", "Issuer", "link", false],
-];
-document.getElementById("badgecount").textContent = badges.length;
-document.getElementById("badgelist").innerHTML = badges
-  .sort((a, b) => b[3] - a[3])
-  .map(([name, issuer, url, top]) =>
-    `<a class="badge${top ? " top" : ""}" href="${url}" target="_blank" rel="noopener">${top ? "<em>Featured</em>" : ""}<strong>${name}</strong><span>${issuer}</span></a>`
-  ).join("");
-</script>
 
-</main>
-<script src="main.js"></script>
-</body>
-</html>
+<h2>Badges &amp; learning</h2>
+<div class="bstats" id="bstats"></div>
+
+<h3 class="bsub">Credly badges</h3>
+<div class="bgrid" id="credly"></div>
+
+<h3 class="bsub">Microsoft Learn badges</h3>
+<div class="bgrid" id="learn"></div>
+
+<script>
+// CREDLY: [name, issuer, date, style, your badge link]
+const credly = [
+  ["Engineer AI Agents with Agent Development Kit (ADK)", "Google Cloud", "Dec 2026", "g", ""],
+  ["Create Your First Gemini Application", "Google Cloud", "Dec 2026", "g", ""],
+  ["Getting Started with Generative AI", "IBM SkillsBuild", "Jul 2026", "ibm2", ""],
+  ["Data Fundamentals", "IBM SkillsBuild", "Feb 2026", "ibm1", ""]
+];
+// MICROSOFT LEARN paths: n = number of badges in that path
+const learn = [
+  {icon:"📊", title:"Power BI, DAX and Fabric", n:22, when:"Aug 2026", tags:["DAX","Semantic models","Dashboards","Microsoft Fabric","Copilot in Power BI"]},
+  {icon:"🛡️", title:"Security, Compliance and Identity", n:15, when:"Oct 2026", tags:["Microsoft Entra","Microsoft Purview","Defender XDR","Microsoft Sentinel"]},
+  {icon:"💻", title:"GitHub Copilot", n:15, when:"Jun 2026", tags:["Agent mode","Cloud Agent","MCP Server","Unit tests","Prompt engineering"]},
+  {icon:"🐙", title:"GitHub and Git Fundamentals", n:14, when:"Jun 2026", tags:["Git","Pull requests","Codespaces","Code scanning","Open-source contribution","GitHub Projects"]},
+  {icon:"🤖", title:"Azure AI", n:13, when:"Apr–Sep 2026", tags:["Generative AI and agents","Computer vision","Speech","NLP","Foundry IQ","RAG concepts"]},
+  {icon:"☁️", title:"Azure and Cloud Fundamentals", n:9, when:"Dec 2025–Mar 2026", tags:["Cloud computing","Azure compute and networking","Storage","Identity and security","Cost management"]},
+  {icon:"✨", title:"Microsoft 365 Copilot", n:2, when:"Jun 2026", tags:["Prompt crafting","Copilot basics"]}
+];
+const total = learn.reduce((s, l) => s + l.n, 0);
+const max = Math.max(...learn.map(l => l.n));
+document.getElementById("bstats").innerHTML =
+  [[credly.length + total, "Total badges"], [total, "Microsoft Learn"], [credly.length, "Credly"], [1, "Certification"]]
+  .map(([n, l]) => `<div><b>${n}</b>${l}</div>`).join("");
+document.getElementById("credly").innerHTML = credly.map(([name, issuer, date, st, url]) => {
+  const inner = `<span class="tile ${st}">${issuer.split(" ")[0]}</span><strong>${name}</strong><span>${issuer} · ${date}</span>`;
+  return url ? `<a class="bcard" href="${url}" target="_blank" rel="noopener">${inner}</a>` : `<div class="bcard">${inner}</div>`;
+}).join("");
+document.getElementById("learn").innerHTML = learn.map(l =>
+  `<div class="bcard"><span class="ico">${l.icon}</span><strong>${l.title}</strong>
+   <span>${l.n} badges · ${l.when}</span>
+   <div class="bar"><i style="width:${l.n / max * 100}%"></i></div>
+   <div>${l.tags.map(t => `<em class="chip">${t}</em>`).join("")}</div></div>`).join("");
+</script>
