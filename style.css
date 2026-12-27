@@ -1,77 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skills | Disha Radhwani</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c9f24b'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle'%3EDR%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<nav><b>Disha Radhwani</b><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="skills.html" aria-current=page>Skills</a><a href="contact.html">Contact</a><div class="me"><img src="photo.jpg" alt="Disha"></div></nav>
-<main class="wrap">
+:root{--bg:#f7f9f4;--ink:#14201a;--soft:#4b5a50;--line:#dbe3d6;--acid:#c9f24b;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.7 "IBM Plex Mono",monospace;background:var(--bg) linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc(100%/12) 100%}
+.wrap{max-width:1100px;margin:auto;padding:0 22px}
+a{color:var(--ink)}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:20px;padding:14px 22px;background:var(--bg);border-bottom:1px solid var(--line)}
+nav a{text-decoration:none}nav b{margin-right:auto}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.03em}
+h1{font-size:clamp(2.3rem,6vw,4.6rem)}
+h2{font-size:2rem;margin:100px 0 26px}
+mark{background:var(--acid);color:inherit;padding:0 6px}
+p,li{color:var(--soft)}
+.hero{position:relative;display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:center;min-height:80vh}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.photo{aspect-ratio:4/5;border:1px solid var(--ink);box-shadow:14px 14px 0 var(--acid);background:var(--card);display:grid;place-items:center;font-size:3rem;overflow:hidden}
+.photo>*{grid-area:1/1}.photo img{width:100%;height:100%;object-fit:cover}
+.btn{display:inline-block;margin:12px 10px 0 0;padding:10px 18px;border:1px solid var(--ink);text-decoration:none;font-weight:700;background:var(--card)}
+.btn:hover{background:var(--acid)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);padding:24px}
+.card b{display:block;font-size:2.2rem}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px}
+.track article{flex:0 0 min(440px,85%);scroll-snap-align:start}
+.art{height:180px;display:grid;place-items:center;font-size:4rem;background:var(--acid);margin:-24px -24px 20px}
+.tag{display:inline-block;border:1px solid var(--line);padding:2px 9px;margin:0 6px 6px 0;font-size:.8rem}
+.row{display:grid;grid-template-columns:200px 1fr;gap:20px;border-top:1px solid var(--ink);padding:22px 0}
+footer{margin-top:100px;padding:60px 0;border-top:1px solid var(--ink)}
+@media(max-width:760px){.hero,.row{grid-template-columns:1fr}.hero{padding-top:40px}}
+.float{position:fixed;z-index:-1;font-size:2.4rem;opacity:.45;pointer-events:none;animation:bob 7s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-34px) rotate(14deg)}}
+.icon{width:1.3em;height:1.3em;vertical-align:-.25em;margin-right:8px}
+main{min-height:60vh;padding-bottom:70px}nav a[aria-current]{background:var(--acid)}
+@media(prefers-reduced-motion:reduce){.float{animation:none}}
+.me{display:flex;align-items:center;gap:10px;margin-left:12px;font-size:.75rem;line-height:1.35;max-width:300px}.me img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:3px solid var(--acid);outline:1px solid var(--ink)}nav{align-items:center}
+header.hero{grid-template-columns:1fr}
+div.hero{grid-template-columns:1fr 2fr;align-items:start}@media(max-width:760px){div.hero{grid-template-columns:1fr}div.hero .photo{max-width:300px}}
 
-<h2 id="stack">Stack</h2>
-<div class="grid">
-<div class="card"><h3>Data</h3><p>Python, Pandas, NumPy, scikit-learn, Jupyter</p></div>
-<div class="card"><h3>Web</h3><p>JavaScript, React, Node.js, Express, MongoDB, Tailwind CSS</p></div>
-<div class="card"><h3>Core</h3><p>C, Java, Git, GitHub</p></div>
-<div class="card"><h3>Cloud, AI, design</h3><p>Azure, AI agents, MCP, Figma</p></div>
-</div>
-
-<h2>Certifications</h2>
-<div class="cert">
-  <span class="ico">🏅</span>
-  <div>
-    <h3>Microsoft Certified: Azure AI Fundamentals</h3>
-    <p>Microsoft · Issued September 2026</p>
-  </div>
-</div>
-
-<h2>Badges &amp; learning</h2>
-<div class="bstats" id="bstats"></div>
-
-<h3 class="bsub">Credly badges</h3>
-<div class="bgrid" id="credly"></div>
-
-<h3 class="bsub">Microsoft Learn badges</h3>
-<div class="bgrid" id="learn"></div>
-
-</main>
-<script>
-// CREDLY: [name, issuer, date, style, your badge link]
-const credly = [
-  ["Engineer AI Agents with Agent Development Kit (ADK)", "Google Cloud", "Dec 2026", "g", ""],
-  ["Create Your First Gemini Application", "Google Cloud", "Dec 2026", "g", ""],
-  ["Getting Started with Generative AI", "IBM SkillsBuild", "Jul 2026", "ibm2", ""],
-  ["Data Fundamentals", "IBM SkillsBuild", "Feb 2026", "ibm1", ""]
-];
-// MICROSOFT LEARN paths: n = number of badges in that path
-const learn = [
-  {icon:"📊", title:"Power BI, DAX and Fabric", n:22, when:"Aug 2026", tags:["DAX","Semantic models","Dashboards","Microsoft Fabric","Copilot in Power BI"]},
-  {icon:"🛡️", title:"Security, Compliance and Identity", n:15, when:"Oct 2026", tags:["Microsoft Entra","Microsoft Purview","Defender XDR","Microsoft Sentinel"]},
-  {icon:"💻", title:"GitHub Copilot", n:15, when:"Jun 2026", tags:["Agent mode","Cloud Agent","MCP Server","Unit tests","Prompt engineering"]},
-  {icon:"🐙", title:"GitHub and Git Fundamentals", n:14, when:"Jun 2026", tags:["Git","Pull requests","Codespaces","Code scanning","Open-source contribution","GitHub Projects"]},
-  {icon:"🤖", title:"Azure AI", n:13, when:"Apr–Sep 2026", tags:["Generative AI and agents","Computer vision","Speech","NLP","Foundry IQ","RAG concepts"]},
-  {icon:"☁️", title:"Azure and Cloud Fundamentals", n:9, when:"Dec 2025–Mar 2026", tags:["Cloud computing","Azure compute and networking","Storage","Identity and security","Cost management"]},
-  {icon:"✨", title:"Microsoft 365 Copilot", n:2, when:"Jun 2026", tags:["Prompt crafting","Copilot basics"]}
-];
-const total = learn.reduce((s, l) => s + l.n, 0);
-const max = Math.max(...learn.map(l => l.n));
-document.getElementById("bstats").innerHTML =
-  [[credly.length + total, "Total badges"], [total, "Microsoft Learn"], [credly.length, "Credly"], [1, "Certification"]]
-  .map(([n, l]) => `<div><b>${n}</b>${l}</div>`).join("");
-document.getElementById("credly").innerHTML = credly.map(([name, issuer, date, st, url]) => {
-  const inner = `<span class="tile ${st}">${issuer.split(" ")[0]}</span><strong>${name}</strong><span>${issuer} · ${date}</span>`;
-  return url ? `<a class="bcard" href="${url}" target="_blank" rel="noopener">${inner}</a>` : `<div class="bcard">${inner}</div>`;
-}).join("");
-document.getElementById("learn").innerHTML = learn.map(l =>
-  `<div class="bcard"><span class="ico">${l.icon}</span><strong>${l.title}</strong>
-   <span>${l.n} badges · ${l.when}</span>
-   <div class="bar"><i style="width:${l.n / max * 100}%"></i></div>
-   <div>${l.tags.map(t => `<em class="chip">${t}</em>`).join("")}</div></div>`).join("");
-</script>
-<script src="main.js"></script>
-</body>
-</html>
+/* ===== NEW: Certification and Badges ===== */
+.ico{font-size:2rem;line-height:1}
+.cert{display:flex;align-items:center;gap:20px;padding:24px;background:var(--card);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--acid)}
+.cert p{margin:4px 0 0}
+.bsub{margin:36px 0 14px;font-size:1.1rem}
+.bstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.bstats div{background:var(--card);border:1px solid var(--ink);padding:18px;box-shadow:6px 6px 0 var(--acid);font-weight:700}
+.bstats b{display:block;font-size:2.4rem;line-height:1.1}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.bcard{display:flex;flex-direction:column;gap:8px;padding:20px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .25s,box-shadow .25s}
+.bcard:hover{transform:translateY(-6px);box-shadow:6px 6px 0 var(--acid)}
+.bcard span{color:var(--soft);font-size:.85rem}
+.tile{display:grid;place-items:center;height:90px;margin:-20px -20px 8px;font-weight:700;font-size:1.1rem;color:var(--ink)!important}
+.tile.g{background:linear-gradient(90deg,#4285f4,#ea4335,#fbbc05,#34a853);color:#fff!important}
+.tile.ibm1{background:#f2a5c4}.tile.ibm2{background:#a8ecee}
+.bar{height:8px;background:var(--line)}
+.bar i{display:block;height:100%;background:var(--acid);border-right:2px solid var(--ink)}
+.chip{display:inline-block;margin:6px 6px 0 0;padding:2px 9px;border:1px solid var(--line);font-style:normal;font-size:.75rem}
