@@ -35,6 +35,23 @@ document.getElementById("skillgrid").innerHTML = Object.entries(groups).map(([g,
   <p>Microsoft · Issued September 2026</p>
 </div>
 </div>
+<h2>Badges</h2>
+<p><strong id="badgecount" style="font-size:2.2rem;color:var(--ink)">0</strong> badges earned</p>
+<div class="badges" id="badgelist"></div>
+<script>
+// ADD YOUR BADGES HERE: ["Badge name", "Issuer", "credly or verify link", true]
+// Use true for the ones you want highlighted as top badges, otherwise false.
+const badges = [
+  ["Microsoft Certified: Azure AI Fundamentals", "Microsoft", "YOUR-CREDLY-LINK", true],
+  // ["Badge name", "Issuer", "link", false],
+];
+document.getElementById("badgecount").textContent = badges.length;
+document.getElementById("badgelist").innerHTML = badges
+  .sort((a, b) => b[3] - a[3])
+  .map(([name, issuer, url, top]) =>
+    `<a class="badge${top ? " top" : ""}" href="${url}" target="_blank" rel="noopener">${top ? "<em>Featured</em>" : ""}<strong>${name}</strong><span>${issuer}</span></a>`
+  ).join("");
+</script>
 
 </main>
 <script src="main.js"></script>
