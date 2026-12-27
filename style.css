@@ -41,9 +41,22 @@ div.hero{grid-template-columns:1fr 2fr;align-items:start}@media(max-width:760px)
 .cert{display:flex;align-items:center;gap:20px;padding:24px;background:var(--card);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--acid)}
 .cert img{width:56px;height:56px}
 .cert p{margin:4px 0 0}
-.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:16px}
-.badge{display:flex;flex-direction:column;gap:6px;padding:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s}
-.badge:hover{transform:translateY(-6px);box-shadow:6px 6px 0 var(--acid)}
-.badge.top{border:1px solid var(--ink);box-shadow:6px 6px 0 var(--acid)}
-.badge em{font-style:normal;font-size:.75rem;background:var(--acid);padding:2px 8px;align-self:flex-start}
-.badge span{color:var(--soft);font-size:.85rem}
+.skills{list-style:none;margin:14px 0 0;padding:0}
+.skills li{display:flex;align-items:center;gap:12px;padding:6px 0}
+.cert{display:flex;align-items:center;gap:20px;padding:24px;background:var(--card);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--acid)}
+.cert p{margin:4px 0 0}
+.bsub{margin:36px 0 14px;font-size:1.1rem}
+.bstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.bstats div{background:var(--card);border:1px solid var(--ink);padding:18px;box-shadow:6px 6px 0 var(--acid);font-weight:700}
+.bstats b{display:block;font-size:2.4rem;line-height:1.1}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.bcard{display:flex;flex-direction:column;gap:8px;padding:20px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .25s,box-shadow .25s}
+.bcard:hover{transform:translateY(-6px);box-shadow:6px 6px 0 var(--acid)}
+.bcard span{color:var(--soft);font-size:.85rem}
+.tile{display:grid;place-items:center;height:90px;margin:-20px -20px 8px;font-weight:700;font-size:1.1rem;color:var(--ink)!important}
+.tile.g{background:linear-gradient(90deg,#4285f4,#ea4335,#fbbc05,#34a853);color:#fff!important}
+.tile.ibm1{background:#f2a5c4}.tile.ibm2{background:#a8ecee}
+.ico{font-size:2rem}
+.bar{height:8px;background:var(--line)}
+.bar i{display:block;height:100%;background:var(--acid);border-right:2px solid var(--ink)}
+.chip{display:inline-block;margin:6px 6px 0 0;padding:2px 9px;border:1px solid var(--line);font-style:normal;font-size:.75rem}
